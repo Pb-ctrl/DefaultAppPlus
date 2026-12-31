@@ -1,0 +1,16 @@
+/outputs/
+/work/module/bin/
+/work/module/tests/
+/work/module/test-data/
+*.dex
+*.apk
+*.idsig
+*.jar
+*.zip
+*.jks
+*.keystore
+*.log
+*.class
+local.properties
+.env
+.idea/

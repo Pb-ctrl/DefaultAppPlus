@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.defaultplus" android:versionCode="15" android:versionName="0.5.10">
+<uses-sdk android:minSdkVersion="33" android:targetSdkVersion="35"/>
+<queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent><package android:name="com.miui.voiceassist"/></queries>
+<application android:label="默认应用增强" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+<meta-data android:name="xposedmodule" android:value="true"/><meta-data android:name="xposeddescription" android:value="默认应用类别与小爱入口 · 测试版"/><meta-data android:name="xposedminversion" android:value="82"/>
+<activity android:name=".Main" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+<activity android:name=".Launch" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.NoDisplay"/>
+<activity-alias android:name=".Music" android:targetActivity=".Launch" android:exported="true" android:enabled="false"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.APP_MUSIC"/><category android:name="android.intent.category.DEFAULT"/></intent-filter></activity-alias>
+<activity-alias android:name=".Maps" android:targetActivity=".Launch" android:exported="true" android:enabled="false"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.APP_MAPS"/><category android:name="android.intent.category.DEFAULT"/></intent-filter></activity-alias>
+<provider android:name=".Bridge" android:authorities="local.defaultplus.rules" android:exported="true"/>
+</application></manifest>
+
+
+
+
+
+
+
+
