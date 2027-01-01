@@ -20,6 +20,35 @@ final class Events {
   String[] a=msg.split("[.]");
   String desc;
   switch(a[2]){
+   case "phonebt":desc="手机小爱请求耳机播放，等待确认";break;
+   case "phonespk":desc="手机小爱明确请求扬声器播放，等待确认";break;
+   case "nosession":desc="所选播放器不可控，跳过原生重复请求";break;
+   case "protocol":desc="已接收手环标准协议";break;
+   case "protocolr":desc="已接收手环恢复播放协议";break;
+   case "primary":desc="命中首选播放器已有会话";break;
+   case "primarynew":desc="首选无可用会话，使用后台恢复入口";break;
+   case "backup":desc="首选无法处理，按顺序选择备用播放器";break;
+   case "asrready":desc="手机整句识别入口已加载";break;
+   case "asrfail":desc="整句入口加载失败，保留语义路径";break;
+   case "sentence":desc="整句识别完成，检查精确规则";break;
+   case "fast":desc="整句阶段已提交，接管后续原生响应";break;
+   case "defer":desc="未提交精确动作，跳过提前接管";break;
+   case "unsafe":desc="超时、空句或取消表达，跳过接管";break;
+   case "heard":desc="手机识别回调到达";break;
+   case "nlpafter":desc="完整语义回调到达，跳过已接管请求";break;
+   case "nlpfirst":desc="完整语义回调到达，尚未接管";break;
+   case "flow":desc="手机小爱收到首条原生输出，检查默认应用";break;
+   case "taken":desc="默认应用已接管手机原生输出";break;
+   case "pass":desc="未提交动作，跳过提前接管";break;
+   case "flowerror":desc="手机流式指令解析失败，保留原生响应";break;
+   case "holding":desc="唤醒时已发送临时暂停";break;
+   case "paused":desc="播放器确认暂停";break;
+   case "idle":desc="无正在播放的目标，跳过暂停";break;
+   case "resuming":desc="对话结束，准备恢复原会话";break;
+   case "noresume":desc="播放条件已变化，跳过恢复";break;
+   case "route":desc="耳机点歌，等待蓝牙媒体输出";break;
+   case "btready":desc="蓝牙媒体输出已稳定";break;
+   case "noroute":desc="蓝牙输出未就绪，跳过播放";break;
    case "band":desc="手环音乐请求";break;
    case "locked":desc="锁屏限制，跳过手环请求";break;
    case "headset":desc="手环请求耳机播放，等待播放器确认";break;
@@ -54,7 +83,7 @@ final class Events {
    String s=safe(msg);
    if(!debug&&last.equals(s)&&now.toEpochMilli()-time>=0&&now.toEpochMilli()-time<60000)return;
    String level=s.matches(".*(异常|错误|失败|未知|未确认|无法|隐藏).*")?"ERROR":s.contains("跳过")?"WARN":"INFO";
-   String row=now+" 0.5.10 default "+session+" "+level+" "+s+(debug?" event="+allowed.indexOf(s):"");
+   String row=now+" 0.5.15 default "+session+" "+level+" "+s+(debug?" event="+allowed.indexOf(s):"");
    String data=read(d,now);
    String next=row+"\n"+data;
    while(next.getBytes("UTF-8").length>limit && next.length()>1)next=next.substring(0,next.lastIndexOf('\n',next.length()-2)+1);
@@ -76,6 +105,9 @@ final class Events {
  }
  static synchronized void clear(File d){try{Files.write(file(d).toPath(),new byte[0]);preview=last="";}catch(Exception ignored){}}
 }
+
+
+
 
 
 

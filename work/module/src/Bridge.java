@@ -25,11 +25,18 @@ public class Bridge extends ContentProvider{
  labels.add((key.equals(store.get(q+"p"))?"✓  ":"")+name);}
  out.putStringArrayList("labels",labels);out.putStringArrayList("keys",new java.util.ArrayList<>(keys));return out;
  }
- if(!"com.miui.voiceassist".equals(getCallingPackage())||!"resolve".equals(method)||q==null||q.length()>120)return null;
- Store s=new Store(getContext());String id=s.match(q);if(id.isEmpty())return null;
+ boolean exact="sentence".equals(method);
+ if(!va||(!exact&&!"resolve".equals(method))||q==null||q.length()>120)return null;
+ Store s=new Store(getContext());String id=s.match(q,true);
+ if(id.isEmpty()){
+  String normalized=Rules.band(q);
+  if(!normalized.isEmpty()&&s.match(normalized,true).equals("k0")){id="k0";q=normalized;}
+  else if(!exact)id=s.match(q,false);
+ }
+ if(id.isEmpty())return null;
  Bundle b=new Bundle();
  if(id.equals("k0")){
- b.putString("media",Rules.command(q));b.putBoolean("lock",s.p.getBoolean("lockMedia",true));
+ b.putString("media",Rules.command(Rules.band(q)));b.putBoolean("lock",s.p.getBoolean("lockMedia",true));
  b.putStringArrayList("packages",new java.util.ArrayList<>(Rules.order(s.get("k0p"),s.list("k0b"))));}
  b.putParcelableArrayList("targets",s.intents(id));return b;}
  public Cursor query(Uri u,String[]p,String s,String[]a,String o){return null;}

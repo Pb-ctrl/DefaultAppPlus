@@ -16,6 +16,8 @@ final class ColdPlay extends MediaBrowser.ConnectionCallback {
  final long ticket, start=SystemClock.elapsedRealtime();
  final String id=UUID.randomUUID().toString().substring(0,8);
  MediaBrowser browser;
+ String target=PLAYER;
+ ComponentName service,button;
  MediaController controller;
  boolean closed,sent;
  android.os.ResultReceiver reply;
@@ -26,12 +28,13 @@ final class ColdPlay extends MediaBrowser.ConnectionCallback {
   try{
    if(!valid()||!Rules.canWake(controller!=null,sent,buffered))return;
    for(MediaController m:Hook.app.getSystemService(android.media.session.MediaSessionManager.class).getActiveSessions(null)){
-    if(!PLAYER.equals(m.getPackageName()))continue;
+    if(!target.equals(m.getPackageName()))continue;
     controller=m;ready=true;report("found");
     controller.registerCallback(callback,handler);check(controller.getPlaybackState());return;
    }
+   if(!routeReady(fallback))return;
    android.content.Intent key=new android.content.Intent(android.content.Intent.ACTION_MEDIA_BUTTON)
-    .setComponent(new ComponentName(PLAYER,"com.ryanheise.audioservice.MediaButtonReceiver"))
+    .setComponent(button!=null?button:new ComponentName(PLAYER,"com.ryanheise.audioservice.MediaButtonReceiver"))
     .addFlags(android.content.Intent.FLAG_RECEIVER_FOREGROUND)
     .putExtra(android.content.Intent.EXTRA_KEY_EVENT,new android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN,android.view.KeyEvent.KEYCODE_MEDIA_PLAY));
    sent=true;
@@ -43,7 +46,7 @@ final class ColdPlay extends MediaBrowser.ConnectionCallback {
   try{
    if(!valid()||controller!=null)return;
    for(MediaController m:Hook.app.getSystemService(android.media.session.MediaSessionManager.class).getActiveSessions(null)){
-    if(!PLAYER.equals(m.getPackageName()))continue;
+    if(!target.equals(m.getPackageName()))continue;
     controller=m;controller.registerCallback(callback,handler);check(controller.getPlaybackState());return;
    }
    handler.postDelayed(observe,750);
@@ -65,9 +68,11 @@ final class ColdPlay extends MediaBrowser.ConnectionCallback {
   report("start");
   try{
    if(!valid())return;
-   browser=new MediaBrowser(Hook.app,new ComponentName(PLAYER,"com.ryanheise.audioservice.AudioService"),this,null);
    handler.postDelayed(timeout,8000);
-   handler.postDelayed(fallback,3200);
+   if(button!=null){wakePlayer();return;}
+   if(service==null&&!PLAYER.equals(target)){finish("wrong");return;}
+   browser=new MediaBrowser(Hook.app,service!=null?service:new ComponentName(PLAYER,"com.ryanheise.audioservice.AudioService"),this,null);
+   if(PLAYER.equals(target))handler.postDelayed(fallback,3200);
    browser.connect();
   }catch(RuntimeException e){fail(e);}
  }
@@ -75,10 +80,27 @@ final class ColdPlay extends MediaBrowser.ConnectionCallback {
   try{
    if(!valid()||controller!=null)return;
    controller=new MediaController(Hook.app,browser.getSessionToken());
-   if(!PLAYER.equals(controller.getPackageName())){finish("wrong");return;}
+   if(!target.equals(controller.getPackageName())){finish("wrong");return;}
    controller.registerCallback(callback,handler);
    check(controller.getPlaybackState());
   }catch(RuntimeException e){fail(e);}
+ }
+ boolean clip,resume;ClipMusic feedback;
+ long stableSince=-1;
+ boolean routeReady(Runnable again){
+  if(!clip)return true;
+  android.media.AudioAttributes media=new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA).build();
+  boolean bt=false;
+  for(android.media.AudioDeviceInfo d:Hook.app.getSystemService(AudioManager.class).getAudioDevicesForAttributes(media)){
+   int t=d.getType();
+   if(t!=android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP&&t!=android.media.AudioDeviceInfo.TYPE_BLE_HEADSET){bt=false;break;}
+   bt=true;
+  }
+  long now=SystemClock.elapsedRealtime();
+  if(!bt)stableSince=-1;else if(stableSince<0)stableSince=now;
+  if(Rules.clipReady(now-start,now-stableSince,bt)){report("btready");return true;}
+  if(now-start>=5000){finish("noroute");return false;}
+  handler.removeCallbacks(again);handler.postDelayed(again,150);return false;
  }
  boolean buffered,pending,ready;
  final Runnable prepared=()->{
@@ -96,6 +118,8 @@ final class ColdPlay extends MediaBrowser.ConnectionCallback {
       if(!pending){pending=true;report("restore");handler.postDelayed(prepared,2600);}
       return;
      }
+     if(!routeReady(prepared))return;
+     if(resume&&(ClipMusic.current!=null||Hook.app.getSystemService(AudioManager.class).isMusicActive())){finish("noresume");return;}
      sent=true;
      controller.getTransportControls().play();
      report("sent");
@@ -113,6 +137,7 @@ final class ColdPlay extends MediaBrowser.ConnectionCallback {
  void fail(RuntimeException e){finish(e instanceof SecurityException?"denied":"exception");}
  void finish(String code){
   if(closed)return;
+  if(feedback!=null)feedback.send(code.equals("ok")||code.equals("already")?3:5);
   closed=true;handler.removeCallbacks(timeout);handler.removeCallbacks(prepared);report(code);
   handler.removeCallbacks(fallback);handler.removeCallbacks(observe);
   Hook.respond(reply,Rules.response(code));

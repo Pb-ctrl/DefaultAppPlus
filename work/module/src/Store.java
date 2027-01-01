@@ -19,10 +19,13 @@ class Store {
  if(pm.getComponentEnabledSetting(cn)!=want)pm.setComponentEnabledSetting(cn,want,PackageManager.DONT_KILL_APP);
  }}
  String match(String q){
+ return match(q,false);}
+ String match(String q,boolean exact){
  if(!p.getBoolean("voice",false))return "";
  String s=Rules.clean(q);if(s.isEmpty())return "";
  for(String id:list("ids"))if(p.getBoolean(id+"v",true))for(String w:get(id+"w").split("[,，\\n]"))if(s.equals(Rules.clean(w)))return id;
  int i=Rules.preset(s);
+ if(exact&&!Rules.PhoneTurns.earlyPreset(i))return "";
  return i>=0&&p.getBoolean("k0v",true)&&p.getBoolean("rule"+i,i==0||i==4)?"k0":"";
  }
  ArrayList<Intent> intents(String id){

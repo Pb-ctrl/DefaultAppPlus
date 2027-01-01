@@ -14,10 +14,13 @@ Check-BuildResult
 Check-BuildResult
 & "$bt/zipalign.exe" -f 4 base.apk aligned.apk
 Check-BuildResult
-& "$bt/apksigner.bat" sign --ks $ks --ks-pass pass:android --out ../../outputs/DefaultAppPlus-0.5.10.apk aligned.apk
+& "$bt/apksigner.bat" sign --ks $ks --ks-pass pass:android --out ../../outputs/DefaultAppPlus-0.5.15.apk aligned.apk
 Check-BuildResult
-& "$bt/apksigner.bat" verify ../../outputs/DefaultAppPlus-0.5.10.apk
+& "$bt/apksigner.bat" verify ../../outputs/DefaultAppPlus-0.5.15.apk
 Check-BuildResult
+
+
+
 
 
 

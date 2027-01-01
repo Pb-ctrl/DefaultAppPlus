@@ -15,7 +15,7 @@ public class Main extends Activity{
  void toggle(String k,String t,boolean def){Switch v=new Switch(this);v.setText(t);v.setTextSize(16);v.setMinHeight(dp(48));v.setChecked(s.p.getBoolean(k,def));v.setOnCheckedChangeListener((x,a)->{s.p.edit().putBoolean(k,a).apply();Events.add(getNoBackupFilesDir(),"设置已更新");if(k.endsWith("sys"))s.aliases();});box.addView(v);}
  void draw(){s.aliases();
  ScrollView sv=new ScrollView(this);sv.setBackgroundColor(0xffeef5f4);box=new LinearLayout(this);box.setOrientation(1);box.setPadding(dp(18),dp(42),dp(18),dp(48));sv.addView(box);setContentView(sv);
- List<String> ids=s.list("ids");if(!ids.contains(id)){id=null;label("默认应用增强",27);label("类别启动  /  0.5.10 测试版",14);toggle("voice","小爱语音联动 · 需启用模块",false);
+ List<String> ids=s.list("ids");if(!ids.contains(id)){id=null;label("默认应用增强",27);label("类别启动  /  0.5.15 测试版",14);toggle("voice","小爱语音联动 · 需启用模块",false);
 Button logs=new Button(this);logs.setText("日志管理");box.addView(logs);logs.setOnClickListener(clicked->{
    LinearLayout pane=new LinearLayout(this);pane.setOrientation(1);
    EditText filter=new EditText(this);filter.setHint("关键词、日期或级别");pane.addView(filter);
@@ -88,6 +88,9 @@ Button logs=new Button(this);logs.setText("日志管理");box.addView(logs);logs
  m.requestPinShortcut(new ShortcutInfo.Builder(this,id).setShortLabel(s.get(id+"n")).setIcon(Icon.createWithBitmap(b)).setIntent(new Intent(this,Launch.class).setAction(Intent.ACTION_VIEW).putExtra("id",id)).build(),null);}
  public void onBackPressed(){if(id!=null){id=null;draw();}else super.onBackPressed();}
 }
+
+
+
 
 
 
