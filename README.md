@@ -2,23 +2,23 @@
 
 在小米 HyperOS 上自定义应用类别、首选应用和备用顺序，让小爱同学按你的选择打开应用或控制音乐。支持从独立应用管理规则，也可以通过 LSPosed 在系统默认应用页面和小爱音乐设置中增加入口。
 
-**0.5.15 测试版** · Android 13 及以上 · Xposed API 82 · 包名 `local.defaultplus`
+**0.5.22 测试版** · Android 13 及以上 · Xposed API 82 · 包名 `local.defaultplus`
 
-**[下载四件套 ZIP](https://github.com/Pb-ctrl/DefaultAppPlus/releases/download/v0.5.15/DefaultAppPlus-v0.5.15-Full.zip)** · [全部发布文件](https://github.com/Pb-ctrl/DefaultAppPlus/releases/tag/v0.5.15) · [SHA-256 校验清单](https://github.com/Pb-ctrl/DefaultAppPlus/releases/download/v0.5.15/SHA256SUMS.txt)
+**[下载四件套 ZIP](https://github.com/Pb-ctrl/DefaultAppPlus/releases/download/v0.5.22/DefaultAppPlus-v0.5.22-Full.zip)** · [全部发布文件](https://github.com/Pb-ctrl/DefaultAppPlus/releases/tag/v0.5.22) · [SHA-256 校验清单](https://github.com/Pb-ctrl/DefaultAppPlus/releases/download/v0.5.22/SHA256SUMS.txt)
 
-ZIP 内含 4 个 APK、中文离线指南和校验清单。解压后按需安装到**手机**，不要在 LSPosed、KernelSU 或 Magisk 中刷入 ZIP。单独下载下表的 APK 可直接打开安装。GitHub 的 Source code 只包含默认应用增强源码。
+ZIP 内含 4 个 APK、中文离线指南和校验清单。解压后按需安装到**手机**，不要在 LSPosed、KernelSU 或 Magisk 中刷入 ZIP。单独下载下表的 APK 可直接打开安装。GitHub 的 Source code 是仓库快照，不包含本次 APK 的完整对应源码。
 
 ## 下载与选装
 
 | 点击下载 APK | 功能 | 安装条件 |
 | --- | --- | --- |
-| [默认应用增强 0.5.15](https://github.com/Pb-ctrl/DefaultAppPlus/releases/download/v0.5.15/DefaultAppPlus-0.5.15.apk) | 自定义类别、首选与备用顺序，小爱整句识别后接管音乐指令 | Android 13+，构建号 20 |
-| [KA Music 5.0.0 Build 9](https://github.com/Pb-ctrl/DefaultAppPlus/releases/download/v0.5.15/KA-Music-build9.apk) | 播放音乐、恢复队列、确认耳机或扬声器输出，保留自动切歌与断连保护 | Android 8+，仅 ARM64，专用恢复入口需 Android 14+ |
-| [手环小爱转发 1.6.9](https://github.com/Pb-ctrl/DefaultAppPlus/releases/download/v0.5.15/BandAiProbe-1.6.9.apk) | 将手环识别文字交给手机小爱处理，把答复传回手环，支持音乐控制 | Android 11+，需支持小爱的手环及小米运动健康 |
-| [FreeClip 小爱助手 0.11.0](https://github.com/Pb-ctrl/DefaultAppPlus/releases/download/v0.5.15/FreeClip-0.11.0.apk) | 华为 FreeClip 双击唤醒、息屏语音唤醒、麦克风切换和左右耳手势配置 | Android 12+，需配对 FreeClip |
+| [默认应用增强 0.5.22](https://github.com/Pb-ctrl/DefaultAppPlus/releases/download/v0.5.22/DefaultAppPlus-0.5.22.apk) | 自定义类别、首选与备用顺序，小爱整句识别后接管音乐指令 | Android 13+，构建号 27 |
+| [KA Music 5.0.0 Build 11](https://github.com/Pb-ctrl/DefaultAppPlus/releases/download/v0.5.22/KA-Music-build11.apk) | 播放音乐、恢复队列、确认耳机或扬声器输出，保留自动切歌与断连保护 | Android 8+，仅 ARM64，专用恢复入口需 Android 14+ |
+| [手环小爱转发 1.6.10](https://github.com/Pb-ctrl/DefaultAppPlus/releases/download/v0.5.22/BandAiProbe-1.6.10.apk) | 将手环识别文字交给手机小爱处理，把答复传回手环，支持音乐控制 | Android 11+，需支持小爱的手环及小米运动健康 |
+| [FreeClip 小爱助手 0.11.5](https://github.com/Pb-ctrl/DefaultAppPlus/releases/download/v0.5.22/FreeClip-0.11.5.apk) | 华为 FreeClip 双击唤醒、息屏语音唤醒、麦克风切换和左右耳手势配置 | Android 12+，仅 ARM64，需配对 FreeClip |
 
 - **只管理应用和桌面快捷方式**，只装默认应用增强，无需 LSPosed。
-- **想让手机小爱播放音乐**，安装默认应用增强并配置 LSPosed。可以选已有播放器；想复现无会话恢复，推荐配套 KA Music Build 9。
+- **想让手机小爱播放音乐**，安装默认应用增强并配置 LSPosed。可以选已有播放器；想复现无会话恢复，推荐配套 KA Music Build 11。
 - **想从手环或耳机唤醒**，按设备加装对应模块。手环与耳机助手互不依赖，不使用的组件可以不装。
 
 ## 安装顺序与 LSPosed 作用域
@@ -72,20 +72,18 @@ ZIP 内含 4 个 APK、中文离线指南和校验清单。解压后按需安装
 
 佩戴后先试双击，听到两声提示再说指令。双击可在亮屏时使用，语音唤醒只在息屏时使用。双耳佩戴时检查左右耳手势预设并等待耳机回读。**更改手势会写入耳机，影响其他已连接设备**，建议先记下原配置。停用前可先恢复原手势，再关闭自动监听。排查时打开「日志与诊断」。
 
-### v0.5.15 更新
+### v0.5.22 更新
 
-- 手机小爱在整句识别完成后优先匹配精确规则，同轮请求去重。未匹配的问答交给小爱。
-- 兼容手环转发的 `query7` 和 `query7.resume` 两种请求。手机和手环共用首选及备用顺序。
-- 首选播放器没有会话时，优先尝试它支持的后台恢复入口。已发送的播放请求超时后不重复发送。
-- 配套 KA Music Build 9 已验证手机及手环无会话恢复播放。其他播放器需要可用的媒体服务、媒体按键入口或既有会话，兼容性因应用而异。
-
-独立界面可直接管理和启动类别。系统设置入口和小爱联动需要已配置的 LSPosed 环境。单独下载的默认应用增强 APK 只含该模块，手环转发和 KA Music 专用功能的依赖见[配套说明](#锁屏手环与-freeclip)。
+- 修复耳机断开后手环首次要求手机外放时，旧设备移除事件导致的短暂播放。外放前刷新设备，持续播放至少 800 毫秒后再确认成功。仅摘耳或断开蓝牙仍保留自动暂停。
+- FreeClip 增加重连事件处理和未佩戴时的低频等待。双设备优先手机收音，建议开启「单设备播放音乐时优先音质」。
+- 在 REDMI K80 上实测。若 HyperOS 冻结后台进程导致播放超时或重连后无法唤醒，可单独将 KA Music 和 FreeClip 小爱助手设为后台无限制，可能增加耗电。
+- 本次发布提供安装包。GitHub 自动附带的源码快照不代表这四个 APK 的完整源码。FreeClip 开机守护脚本不包含在内。
 
 ### 安装与升级
 
 - 建议先安装到测试设备。若系统提示安装权限，只为本次打开 APK 的文件管理器授权，完成后可关闭。
 - 已安装同签名版本时可覆盖安装。若提示签名冲突，先记录现有规则，卸载会清除配置。本测试包使用 Android 调试签名。
-- 默认应用增强 APK 的 SHA-256 为 `4768792d2e0e42c3b4373cd961b2e37ae8dba041557a437bc379a48d29209485`。校验不符时请停止安装，重新从发布页下载。
+- 默认应用增强 APK 的 SHA-256 为 `b6a7bb2f4b0e108ca6b1cc9a1a1dc5b78e3aedaae21d0794fac2f5e54e08776e`。校验不符时请停止安装，重新从发布页下载。
 
 > 这是非官方实验项目。模块只处理能匹配到的启动请求和语音指令。Android 的浏览器、桌面等系统角色仍由系统管理，第三方应用写死的跳转目标也可能不受影响。
 
@@ -110,11 +108,11 @@ ZIP 内含 4 个 APK、中文离线指南和校验清单。解压后按需安装
 
 本仓库的源码对应默认应用增强，配套 APK 在本次 Release 中单独提供，也包含在四件套 ZIP 内。
 
-- **手环转发**依赖 BandAiProbe（本次验证版本为 1.6.9） 将手环识别文字通过小米运动健康交给手机小爱。安装本模块不会单独开启手环转发。
-- **KA Music** 的后台队列恢复针对测试包 `com.hoilai.mm.music.autotest`。手环专用播放入口需要 Android 14 及以上。Build 7 支持明确请求手机外放，Build 8 增加耳机输出确认。Build 9 增加冷启动时的扬声器就绪检查。普通发行版可能没有这些接口。
+- **手环转发**依赖 BandAiProbe（本次验证版本为 1.6.10） 将手环识别文字通过小米运动健康交给手机小爱。安装本模块不会单独开启手环转发。
+- **KA Music** 的后台队列恢复针对测试包 `com.hoilai.mm.music.autotest`。手环专用播放入口需要 Android 14 及以上。Build 7 支持明确请求手机外放，Build 8 增加耳机输出确认。Build 11 在外放前刷新路由并等待设备就绪。普通发行版可能没有这些接口。
 - **FreeClip** 是测试使用的蓝牙耳机。耳机唤醒小爱的监听功能由独立助手提供，本模块不负责持续收音。
 
-**注意外放**  配套版本在未检测到外部音频设备时，手机或手环明确要求播放可能从手机扬声器出声。收到耳机模式请求后，Build 9 会刷新输出状态，设备未就绪时最多检查 5 次，每次间隔 150 毫秒。只检查设备，不重复发送播放。输出不明、通话通道未就绪或请求过期时跳过。
+**注意外放**  配套版本在未检测到外部音频设备时，手机或手环明确要求播放可能从手机扬声器出声。收到耳机模式请求后，Build 11 会刷新输出状态，设备未就绪时最多检查 5 次，每次间隔 150 毫秒。只检查设备，不重复发送播放。输出不明、通话通道未就绪或请求过期时跳过。
 
 ## 兼容性与排查
 
@@ -133,6 +131,8 @@ ZIP 内含 4 个 APK、中文离线指南和校验清单。解压后按需安装
 停用时可先关闭语音联动和已启用的标准启动入口，再在 LSPosed 中禁用本模块并重启相应进程。
 
 ## 从源码构建
+
+当前仓库保留旧版源码。以下构建步骤适用于仓库源码，下载 v0.5.22 请使用页面顶部的 Release 链接。
 
 需要 Windows PowerShell、JDK 17、Android SDK Platform 35、Build Tools 37.0.0 和 Xposed API 82 的编译用 JAR。请使用自己的 Android 调试签名，切勿提交密钥。脚本默认使用用户目录下的 `.android/debug.keystore`，可先通过 Android Studio 构建一次调试项目来生成它。
 
